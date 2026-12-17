@@ -1,0 +1,76 @@
+/* Estilos del panel de administración (usa los colores de estilos.css) */
+
+.admin-navbar {
+  border-bottom: 1px solid var(--cj-borde);
+  padding: .6rem 0;
+}
+.admin-navbar .volver {
+  font-weight: 600;
+  font-size: .95rem;
+  color: var(--cj-texto);
+  text-decoration: none;
+}
+.admin-navbar .volver:hover { color: var(--cj-rojo); }
+.admin-badge {
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--cj-gris);
+  background: var(--cj-fondo-suave);
+  border: 1px solid var(--cj-borde);
+  border-radius: 2rem;
+  padding: .25rem .75rem;
+}
+
+/* Menú lateral */
+.admin-sidebar {
+  background: var(--cj-rojo);
+  min-height: calc(100vh - 60px);
+  padding-top: 1.25rem;
+}
+.admin-sidebar .nav { gap: .5rem; padding: 0 .5rem; }
+.admin-sidebar .btn {
+  width: 100%;
+  text-align: left;
+  color: #fff;
+  background: rgba(255, 255, 255, .15);
+  border: 0;
+}
+.admin-sidebar .btn:hover,
+.admin-sidebar .btn.active {
+  color: var(--cj-rojo);
+  background: #fff;
+}
+
+/* Zona de contenido */
+.admin-main {
+  background: var(--cj-fondo-suave);
+  min-height: calc(100vh - 60px);
+  padding-bottom: 2rem;
+}
+.admin-main .card {
+  border: 1px solid var(--cj-borde);
+  border-radius: .75rem;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(31, 58, 138, .06);
+}
+.admin-main .card .imagen { object-fit: cover; }
+
+/* Formularios de crear / editar */
+.admin-form {
+  background: #fff;
+  border: 1px solid var(--cj-borde);
+  border-radius: .75rem;
+  padding: 1.5rem;
+}
+.admin-form .form-label { font-weight: 600; }
+
+/* Paginación (anterior / siguiente) con los colores de la web */
+.admin-main .pagination {
+  --bs-pagination-color: var(--cj-texto);
+  --bs-pagination-hover-color: var(--cj-rojo);
+  --bs-pagination-focus-color: var(--cj-rojo);
+  --bs-pagination-active-bg: var(--cj-rojo);
+  --bs-pagination-active-border-color: var(--cj-rojo);
+  margin-top: 1rem;
+}
+.admin-main nav[role="navigation"] { margin-top: 1rem; }

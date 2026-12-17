@@ -38,6 +38,13 @@
                 </ul>
                 <div class="d-flex flex-column flex-lg-row align-items-lg-center gap-2 pb-3 pb-lg-0">
                     <a href="{{ route('peticiones.create') }}" class="btn btn-outline-dark btn-sm px-3">Inicia una petición</a>
+                    @auth
+                        @if (Auth::user()->role == 2)
+                            <a href="{{ route('admin.peticiones.index') }}" class="btn btn-cj-rojo btn-sm px-3">
+                                <i class="bi bi-shield-lock me-1"></i>Administración
+                            </a>
+                        @endif
+                    @endauth
                     @guest
                         <a href="{{ route('register') }}" class="btn btn-link text-dark text-decoration-none btn-sm fw-semibold">Register</a>
                         <a href="{{ route('login') }}" class="btn btn-link text-dark text-decoration-none btn-sm fw-semibold">Login</a>

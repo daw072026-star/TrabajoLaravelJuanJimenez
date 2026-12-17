@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Categoria;
 use App\Models\Peticione;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
@@ -87,12 +88,19 @@ class PeticioneController extends Controller implements HasMiddleware
         $peticion = $this->peticionPropia($id);
         $categorias = Categoria::orderBy('nombre')->get();
 
-        return view('petitions.create', compact('categorias', 'peticion'));
+        return view('petitions.edit', compact('categorias', 'peticion'));
     }
 
     public function update(Request $request, $id)
     {
-        $peticion = $this->peticionPropia($id);
+        $peticion = Peticione::findOrFail($id);
+
+        try {
+            $this->authorize('update', $peticion); // incluir authorize
+        } catch (AuthorizationException $exception) {
+            return back()->with('error', 'No tienes permiso para modificar esta petición.')->withInput();
+        }
+
         $datos = $this->validar($request);
 
         $peticion->fill($datos);

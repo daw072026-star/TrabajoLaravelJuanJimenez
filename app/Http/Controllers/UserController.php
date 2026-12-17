@@ -41,4 +41,10 @@ class UserController extends Controller
         $peticiones=$user->peticiones()->get();
         return response()->json(['message' => 'Peticiones encontradas', 'data' =>$peticiones], 201);
     }
+    // Peticiones que ha firmado el usuario conectado (ruta /users/firmas)
+    public function peticionesFirmadas(Request $request)
+    {
+        $peticiones = $request->user()->firmas()->with('categoria')->get();
+        return response()->json(['message' => 'Peticiones firmadas', 'data' => $peticiones], 200);
+    }
 }

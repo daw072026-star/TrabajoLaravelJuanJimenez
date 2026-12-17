@@ -11,6 +11,9 @@
         @if(session('success'))
             <div class="alert alert-success">{{ session('success') }}</div>
         @endif
+        @if ($errors->any())
+            <div class="alert alert-danger">{{ $errors->first() }}</div>
+        @endif
         <div class="mb-3">
             <a href="{{ route('admin.peticiones.create') }}" class="btn btn-cj-rojo">Agregar Petición</a>
         </div>

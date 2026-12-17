@@ -21,7 +21,16 @@
                 <a class="navbar-brand logo m-0" href="{{ route('home') }}">change<span>.org</span></a>
                 <a class="volver" href="{{ url('/') }}">Volver a Inicio</a>
             </div>
-            <span class="admin-badge">Panel de administración</span>
+            <div class="d-flex align-items-center gap-3">
+                <span class="admin-badge">Panel de administración</span>
+                @auth
+                    <span class="small fw-semibold">{{ Auth::user()->name }}</span>
+                    <form method="POST" action="{{ route('logout') }}" class="m-0">
+                        @csrf
+                        <button type="submit" class="btn btn-outline-dark btn-sm">Cerrar sesión</button>
+                    </form>
+                @endauth
+            </div>
         </div>
     </nav>
 
